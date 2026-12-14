@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAYA AI Pro — Universal Intelligence</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141416'/%3E%3Cpolygon points='50,15 86,78 14,78' fill='none' stroke='%23E8C772' stroke-width='7'/%3E%3Cpath d='M50 37 L53.5 47.5 L64 51 L53.5 54.5 L50 65 L46.5 54.5 L36 51 L46.5 47.5 Z' fill='%23FFF0B8'/%3E%3C/svg%3E" />
+  <link id="favicon" rel="icon" type="image/png" href="" />
   <style>
     :root {
       --bg-main: #F7F7F5;
@@ -66,13 +66,21 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: #141416;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-sm);
       flex-shrink: 0;
       overflow: hidden;
+    }
+
+    .brand-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-title h1 {
@@ -300,22 +308,23 @@
     }
 
     .welcome-logo-box {
-      width: 220px;
-      margin: 0 auto 14px;
-      padding: 14px 16px 12px;
+      width: 224px;
+      margin: 0 auto 16px;
+      padding: 12px;
       border-radius: 20px;
       background: #FFFFFF;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-md);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
-    .welcome-logo-box img.custom-logo-img {
+    .welcome-logo-box img {
       width: 100%;
-      max-height: 150px;
+      height: auto;
+      max-height: 180px;
       object-fit: contain;
       border-radius: 12px;
       display: block;
@@ -714,12 +723,8 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon-wrap" id="sidebarLogoWrap">
-        <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="50,12 88,78 12,78" fill="none" stroke="#E8C772" stroke-width="7" stroke-linejoin="round"/>
-          <circle cx="50" cy="54" r="14" fill="#FFF0B8" opacity="0.25"/>
-          <path d="M50 38 L53.5 49.5 L65 53 L53.5 56.5 L50 68 L46.5 56.5 L35 53 L46.5 49.5 Z" fill="#FFF0B8"/>
-        </svg>
+      <div class="brand-icon-wrap">
+        <img class="raya-logo-target" src="" alt="RAYA AI" />
       </div>
       <div class="brand-title">
         <h1>RAYA AI</h1>
@@ -766,22 +771,8 @@
 
     <div class="messages" id="messages">
       <div class="welcome" id="welcomeScreen">
-        <div class="welcome-logo-box" id="welcomeLogoBox">
-          <!-- Agar papkada raya-logo.png bo'lsa o'sha ko'rinadi, bo'lmasa aniq vektor logotip chiziladi -->
-          <img src="./raya-logo.png" alt="RAYA AI Logo" class="custom-logo-img" id="customLogoImg" style="display:none;" onload="this.style.display='block'; document.getElementById('fallbackWelcomeSvg').style.display='none';" onerror="this.remove();" />
-          <svg id="fallbackWelcomeSvg" width="176" height="148" viewBox="0 0 200 168" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-            <circle cx="100" cy="64" r="34" fill="#18181B" opacity="0.12"/>
-            <polygon points="100,14 152,98 48,98" fill="none" stroke="#C9982B" stroke-width="8" stroke-linejoin="round"/>
-            <polygon points="100,26 140,90 60,90" fill="none" stroke="#E8C772" stroke-width="3" stroke-linejoin="round"/>
-            <ellipse cx="100" cy="64" rx="72" ry="18" transform="rotate(-22 100 64)" fill="none" stroke="#B48327" stroke-width="3"/>
-            <circle cx="160" cy="38" r="5" fill="#18181B"/>
-            <circle cx="160" cy="38" r="2.2" fill="#FFF0B8"/>
-            <path d="M100 46 L104 60 L118 64 L104 68 L100 82 L96 68 L82 64 L96 60 Z" fill="#E8C772" stroke="#9E6E14" stroke-width="1.5"/>
-            <text x="100" y="132" text-anchor="middle" font-size="26" font-weight="900" letter-spacing="4" fill="#9E6E14">RAYA AI</text>
-            <line x1="26" y1="146" x2="92" y2="146" stroke="#C9982B" stroke-width="2"/>
-            <line x1="108" y1="146" x2="174" y2="146" stroke="#C9982B" stroke-width="2"/>
-            <path d="M100 139 L102 144 L107 146 L102 148 L100 153 L98 148 L93 146 L98 144 Z" fill="#D7A12E"/>
-          </svg>
+        <div class="welcome-logo-box">
+          <img class="raya-logo-target" src="" alt="RAYA AI Asosiy Logotip" />
         </div>
         <p class="welcome-sub">Barcha sohalar va butun dunyo talabalari uchun tiniq, chuqur va mukammal sun’iy intellekt: murakkab mavzularni aniq tushuntirish, loyiha va tadqiqotlar, kod/tizimlar, rasm chizish (<b>/rasm</b>) hamda rasm/fayl tahlili.</p>
         <div class="quick-grid">
@@ -853,6 +844,22 @@
   </div>
 
   <script>
+    // Shu yerga rasmning Base64 satrini (data:image/png;base64,...) yoki ./logo.png havolasini qo'ying
+    const EMBEDDED_LOGO_SRC = "./logo.png";
+
+    (function applyBrandLogo() {
+      const savedLogo = localStorage.getItem("raya_custom_logo_data");
+      const finalLogo = savedLogo || EMBEDDED_LOGO_SRC;
+      document.querySelectorAll(".raya-logo-target").forEach(img => {
+        img.src = finalLogo;
+        img.onerror = () => {
+          img.style.display = "none";
+        };
+      });
+      const fav = document.getElementById("favicon");
+      if (fav && finalLogo) fav.href = finalLogo;
+    })();
+
     const DEFAULT_API_KEY = "AQ.Ab8RN6L1dgAvKPKVH8Qffz242qgcZAdNoECdKLRUI71TE5kU_g";
     const MODELS = [
       "gemini-3.5-flash-lite",
@@ -875,7 +882,7 @@ Qoidalaring:
       translator: `${CLAUDE_STYLE_BASE}\n5. Sen Akademik Tarjimon va Tahrirchisan: matnning ma'no nozikligi, terminologiyasi va uslubini saqlagan holda mukammal tarjima hamda tahrir qil.`
     };
 
-    let chats = JSON.parse(localStorage.getItem('raya_chats_v10') || '[]');
+    let chats = JSON.parse(localStorage.getItem('raya_chats_v11') || '[]');
     let currentChatId = null;
     let pendingAttachment = null;
 
@@ -1336,7 +1343,7 @@ Qoidalaring:
         div.querySelector('.del-chat').onclick = (e) => {
           e.stopPropagation();
           chats = chats.filter(c => c.id !== chat.id);
-          localStorage.setItem('raya_chats_v10', JSON.stringify(chats));
+          localStorage.setItem('raya_chats_v11', JSON.stringify(chats));
           if (currentChatId === chat.id) startNewChat();
           else renderChatList();
         };
@@ -1348,7 +1355,7 @@ Qoidalaring:
       if (!confirm("Barcha suhbatlar tarixini o‘chirasizmi?")) return;
       chats = [];
       currentChatId = null;
-      localStorage.removeItem('raya_chats_v10');
+      localStorage.removeItem('raya_chats_v11');
       startNewChat();
     }
 
@@ -1548,7 +1555,7 @@ Qoidalaring:
         badge.textContent = `● Tayyor (${sec}s)`;
 
         chat.messages.push({ role: 'ai', text: caption, generatedImage: imgSrc });
-        localStorage.setItem('raya_chats_v10', JSON.stringify(chats));
+        localStorage.setItem('raya_chats_v11', JSON.stringify(chats));
         sendBtn.disabled = false;
         input.focus();
         return;
@@ -1579,7 +1586,7 @@ Qoidalaring:
             const sec = ((performance.now() - t0) / 1000).toFixed(1);
             badge.textContent = `● Tayyor (${sec}s)`;
             chat.messages.push({ role: 'ai', text: reply });
-            localStorage.setItem('raya_chats_v10', JSON.stringify(chats));
+            localStorage.setItem('raya_chats_v11', JSON.stringify(chats));
             success = true;
             break;
           }
