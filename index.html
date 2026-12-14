@@ -844,7 +844,7 @@
   </div>
 
   <script>
-    const DEFAULT_API_KEY = "AQ.Ab8RN6L1dgAvKPKVH8Qffz242qgcZAdNoECdKLRUI71TE5kU_g";
+    const DEFAULT_API_KEY = "AQ.Ab8RN6K-MpC3WCMk2AM8xYcIO0G0xq0FjsoNgtXvUcxQJHDKqA";
     localStorage.setItem('raya_api_key', DEFAULT_API_KEY);
 
     const MODELS = [
@@ -868,7 +868,7 @@ Qoidalaring:
       translator: `${CLAUDE_STYLE_BASE}\n5. Sen Akademik Tarjimon va Tahrirchisan: matnning ma'no nozikligi, terminologiyasi va uslubini saqlagan holda mukammal tarjima hamda tahrir qil.`
     };
 
-    let chats = JSON.parse(localStorage.getItem('raya_chats_v12') || '[]');
+    let chats = JSON.parse(localStorage.getItem('raya_chats_v13') || '[]');
     let currentChatId = null;
     let pendingAttachment = null;
 
@@ -1325,7 +1325,7 @@ Qoidalaring:
         div.querySelector('.del-chat').onclick = (e) => {
           e.stopPropagation();
           chats = chats.filter(c => c.id !== chat.id);
-          localStorage.setItem('raya_chats_v12', JSON.stringify(chats));
+          localStorage.setItem('raya_chats_v13', JSON.stringify(chats));
           if (currentChatId === chat.id) startNewChat();
           else renderChatList();
         };
@@ -1337,7 +1337,7 @@ Qoidalaring:
       if (!confirm("Barcha suhbatlar tarixini o‘chirasizmi?")) return;
       chats = [];
       currentChatId = null;
-      localStorage.removeItem('raya_chats_v12');
+      localStorage.removeItem('raya_chats_v13');
       startNewChat();
     }
 
@@ -1537,7 +1537,7 @@ Qoidalaring:
         badge.textContent = `● Tayyor (${sec}s)`;
 
         chat.messages.push({ role: 'ai', text: caption, generatedImage: imgSrc });
-        localStorage.setItem('raya_chats_v12', JSON.stringify(chats));
+        localStorage.setItem('raya_chats_v13', JSON.stringify(chats));
         sendBtn.disabled = false;
         input.focus();
         return;
@@ -1568,7 +1568,7 @@ Qoidalaring:
             const sec = ((performance.now() - t0) / 1000).toFixed(1);
             badge.textContent = `● Tayyor (${sec}s)`;
             chat.messages.push({ role: 'ai', text: reply });
-            localStorage.setItem('raya_chats_v12', JSON.stringify(chats));
+            localStorage.setItem('raya_chats_v13', JSON.stringify(chats));
             success = true;
             break;
           }
