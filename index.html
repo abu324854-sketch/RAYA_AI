@@ -123,6 +123,8 @@
       outline: none;
     }
 
+    .search-chat:focus { border-color: var(--accent); }
+
     .history-header {
       margin-top: 16px;
       margin-bottom: 8px;
@@ -146,6 +148,8 @@
       font-size: 11.5px;
       cursor: pointer;
     }
+
+    .clear-btn:hover { color: var(--danger); }
 
     .chat-list {
       flex: 1;
@@ -460,6 +464,7 @@
       border-radius: 8px;
       font-size: 12px;
       cursor: pointer;
+      text-decoration: none;
     }
 
     .code-wrap {
@@ -842,12 +847,12 @@
   <!-- Backend va Kalit Sozlamalari -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
-      <h3>⚙ Cloudflare Worker & Gemini API</h3>
-      <p>GitHub Pages’da kalitni yashirish uchun Cloudflare Worker URL manzilini kiriting yoki shaxsiy <b>AIza...</b> Gemini kalitini saqlang.</p>
+      <h3>⚙ Cloudflare Worker & API Sozlamalar</h3>
+      <p>Cloudflare Worker havolasini (<b>https://...workers.dev</b>) kiriting. Groq API kaliti (`GROQ_API_KEY`) Worker ichidagi <b>Variables and Secrets</b> bo‘limida xavfsiz saqlanadi.</p>
       <label for="workerUrlInput">Cloudflare Worker URL (https://...workers.dev)</label>
       <input type="text" id="workerUrlInput" placeholder="https://raya-ai-api.username.workers.dev" />
-      <label for="geminiKeyInput">Shaxsiy Gemini API Kalit (AIza... — ixtiyoriy)</label>
-      <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+      <label for="geminiKeyInput">Ixtiyoriy Gemini API Kalit (AIza...)</label>
+      <input type="password" id="geminiKeyInput" placeholder="AIza... (ixtiyoriy)" />
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
         <button class="mini-btn" id="cancelSettingsBtn">Bekor qilish</button>
         <button class="send-btn" id="saveSettingsBtn">Saqlash</button>
@@ -856,7 +861,7 @@
   </div>
 
   <script>
-    // Cloudflare Worker yaratganingizdan keyin uning manzilini shu yerga yozib GitHub'ga yuklang:
+    // Cloudflare Worker havolangizni shu yerga qo'ying:
     const DEFAULT_WORKER_URL = "";
 
     const PERSONAS = {
@@ -867,7 +872,7 @@
       translator: "Sen RAYA AI Akademik Tarjimon va Tahrirchisan. Ma'no va terminologiyani saqlagan holda mukammal tarjima va tahrir qil."
     };
 
-    let chats = JSON.parse(localStorage.getItem("raya_chats_live_v1") || "[]");
+    let chats = JSON.parse(localStorage.getItem("raya_chats_groq_v1") || "[]");
     let currentChatId = null;
     let pendingAttachment = null;
 
@@ -934,7 +939,7 @@
       return text.replace(/^\/(rasm|image)\s*/i, "").trim() || text;
     }
 
-    function generateFallbackImageUrl(promptText) {
+    function generateImageUrl(promptText) {
       const seed = Math.floor(Math.random() * 999999);
       return "https://image.pollinations.ai/prompt/" + encodeURIComponent(promptText + ", high quality, detailed") + "?width=1024&height=1024&seed=" + seed + "&nologo=true";
     }
@@ -943,7 +948,6 @@
       const workerUrl = getWorkerUrl();
       const apiKey = getCustomKey();
 
-      // 1. Cloudflare Worker (GitHub Pages uchun eng xavfsiz haqiqiy AI yo'li)
       if (workerUrl) {
         const res = await fetch(workerUrl, {
           method: "POST",
@@ -953,13 +957,15 @@
             messages: recentMessages.map(m => ({ role: m.role, text: m.text }))
           })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.reply) return { text: data.reply, source: "RAYA Cloud AI" };
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
+        if (data.reply) {
+          return { text: data.reply, source: "RAYA Cloud (Groq)" };
         }
       }
 
-      // 2. Shaxsiy Gemini API Key (AIza...)
       if (apiKey) {
         const contents = recentMessages.map((m, idx) => {
           const parts = [{ text: m.text }];
@@ -978,34 +984,12 @@
             generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
           })
         });
-
-        if (res.ok) {
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) return { text: reply, source: "Gemini 2.5 Flash" };
-        }
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (reply) return { text: reply, source: "Gemini 2.5 Flash" };
       }
 
-      // 3. Ochiq AI endpoint (HTTPS domenda ishlaydi)
-      const resOpen = await fetch("https://text.pollinations.ai/openai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "openai",
-          messages: [
-            { role: "system", content: systemPrompt },
-            ...recentMessages.slice(-8).map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }))
-          ]
-        })
-      });
-
-      if (resOpen.ok) {
-        const data = await resOpen.json();
-        const reply = data?.choices?.[0]?.message?.content?.trim();
-        if (reply) return { text: reply, source: "RAYA Live AI" };
-      }
-
-      throw new Error("AI serverga ulanib bo‘lmadi");
+      throw new Error("Worker URL kiritilmagan");
     }
 
     function escapeHtml(str) {
@@ -1139,7 +1123,7 @@
         del.onclick = (e) => {
           e.stopPropagation();
           chats = chats.filter(c => c.id !== chat.id);
-          localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+          localStorage.setItem("raya_chats_groq_v1", JSON.stringify(chats));
           if (currentChatId === chat.id) location.reload();
           else renderChatList();
         };
@@ -1189,11 +1173,11 @@
       if (!attachmentCopy && isImageRequest(userPrompt)) {
         const loadingDiv = appendMessage("ai", "🎨 RAYA Studio rasm chizmoqda...");
         const cleaned = cleanImagePrompt(userPrompt);
-        const imgSrc = generateFallbackImageUrl(cleaned);
+        const imgSrc = generateImageUrl(cleaned);
         const caption = "**RAYA Studio** chizgan rasm: *\"" + cleaned + "\"*";
         loadingDiv.innerHTML = "<div>" + formatMarkdown(caption) + "</div><div class=\"generated-img-box\"><img src=\"" + imgSrc + "\" /><div class=\"generated-img-bar\"><span>RAYA Studio</span><a class=\"dl-img-btn\" href=\"" + imgSrc + "\" target=\"_blank\" download=\"RAYA-rasm.png\">⬇ Yuklab olish</a></div></div>";
         chat.messages.push({ role: "ai", text: caption, generatedImage: imgSrc });
-        localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+        localStorage.setItem("raya_chats_groq_v1", JSON.stringify(chats));
         sendBtn.disabled = false;
         return;
       }
@@ -1209,10 +1193,10 @@
         loadingDiv.innerHTML = formatMarkdown(res.text);
         badge.textContent = "● " + res.source;
         chat.messages.push({ role: "ai", text: res.text });
-        localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+        localStorage.setItem("raya_chats_groq_v1", JSON.stringify(chats));
       } catch (err) {
-        badge.textContent = "● Ulanish xatosi";
-        loadingDiv.innerHTML = formatMarkdown("Haqiqiy AI ulanishi uchun **⚙ Backend & Kalit** tugmasiga Cloudflare Worker URL (`https://...workers.dev`) yoki Gemini API kalitingizni (`AIza...`) kiriting.");
+        badge.textContent = "● Sozlash kerak";
+        loadingDiv.innerHTML = formatMarkdown("Backend ulanmadi (" + err.message + "). **⚙ Backend & Kalit** tugmasini bosib Cloudflare Worker havolasini (`https://...workers.dev`) kiriting va Worker’da `GROQ_API_KEY` saqlanganini tekshiring.");
       }
 
       sendBtn.disabled = false;
@@ -1251,7 +1235,7 @@
 
     document.getElementById("newChatBtn").onclick = () => location.reload();
     document.getElementById("searchChat").oninput = renderChatList;
-    document.getElementById("clearChatsBtn").onclick = () => { localStorage.removeItem("raya_chats_live_v1"); location.reload(); };
+    document.getElementById("clearChatsBtn").onclick = () => { localStorage.removeItem("raya_chats_groq_v1"); location.reload(); };
     document.getElementById("openMemoryBtn").onclick = () => {
       document.getElementById("memoryText").value = localStorage.getItem("raya_memory") || "";
       document.getElementById("memoryModal").style.display = "flex";
