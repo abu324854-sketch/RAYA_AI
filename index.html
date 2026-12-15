@@ -1,104 +1,1343 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>RAYA AI — Your Personal Intelligence</title>
-<style>
-:root{--bg:#090909;--panel:#111;--panel2:#171717;--gold:#c9a34a;--gold2:#f0d58c;--text:#f5f2eb;--muted:#a6a095;--line:#2a2823;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{height:100vh;display:flex}.sidebar{width:285px;background:#0d0d0d;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px;gap:14px;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:12px;padding:4px 2px 18px;border-bottom:1px solid var(--line)}.mark{width:44px;height:44px;border:1px solid #6f592b;border-radius:13px;background:linear-gradient(145deg,#222,#080808);display:grid;place-items:center;color:var(--gold2);font-size:24px}.brand b{letter-spacing:2.5px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.4px}
-.primary,.send{border:0;border-radius:11px;background:linear-gradient(120deg,#e4c477,#b98b36);color:#17130b;font-weight:800;padding:12px 14px}.primary:hover,.send:hover{filter:brightness(1.08)}
-.search{background:#171717;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;outline:none;width:100%}.section-label{display:flex;justify-content:space-between;color:#918a7d;font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
-.history{overflow:auto;flex:1;display:flex;flex-direction:column;gap:5px}.history-item{border:1px solid transparent;border-radius:9px;padding:9px 10px;color:#d4d0c7;background:transparent;text-align:left;display:flex;justify-content:space-between;gap:8px}.history-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-item:hover,.history-item.active{background:#1b1914;border-color:#554321}.delete{color:#8e877b;border:0;background:transparent}
-.side-bottom{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.ghost{background:#171717;border:1px solid var(--line);border-radius:9px;color:#d5cdbd;padding:9px;font-size:12px}.ghost:hover{border-color:#80652f}
-.main{min-width:0;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -30%,#282115 0%,#0b0b0b 48%)}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0c0c0cdd}.top-left{display:flex;align-items:center;gap:12px}.menu{display:none}.select{background:#171717;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px}.status{font-size:12px;color:var(--gold2);border:1px solid #594621;background:#211b10;border-radius:20px;padding:5px 11px}
-.messages{flex:1;overflow:auto;padding:28px 20px 36px;display:flex;flex-direction:column;gap:20px}.welcome{margin:auto;max-width:760px;text-align:center;padding:30px 10px}.hero-logo{width:88px;height:88px;margin:0 auto 18px;border:1px solid #775d2d;border-radius:26px;background:linear-gradient(145deg,#242016,#0c0c0c);display:grid;place-items:center;font-size:44px;color:var(--gold2);box-shadow:0 12px 50px #000}.welcome h1{font-size:35px;letter-spacing:5px;margin:0;color:#f4d995}.welcome p{color:#aaa294;max-width:650px;margin:12px auto 28px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}.suggestion{background:#121212;border:1px solid #2c2921;border-radius:13px;padding:16px;color:var(--text);text-align:left}.suggestion:hover{border-color:#987533;background:#19160f}.suggestion b{display:block;color:#e8cf91;margin-bottom:4px}.suggestion small{color:#999184}
-.message{max-width:850px;width:fit-content;min-width:100px;padding:15px 18px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:#2b2417;border:1px solid #5b4826;max-width:min(76%,850px)}.message.ai{align-self:flex-start;background:#141414;border:1px solid #2c2a25;max-width:min(88%,900px)}.message img{max-width:100%;max-height:520px;display:block;border-radius:10px;margin-top:10px}.message pre{white-space:pre-wrap;overflow:auto;background:#080808;border:1px solid #333;border-radius:9px;padding:12px}
-.composer-wrap{padding:14px 20px 20px;border-top:1px solid var(--line);background:#0c0c0c}.attachment{display:none;max-width:850px;margin:0 auto 9px;background:#19160f;border:1px solid #554321;border-radius:9px;padding:8px 12px;color:#e8d39e;font-size:12px}.composer{max-width:850px;margin:auto;display:flex;align-items:flex-end;gap:9px;background:#171717;border:1px solid #39352c;border-radius:17px;padding:9px}.composer:focus-within{border-color:#9a7836;box-shadow:0 0 0 3px #c9a34a18}.tool{width:38px;height:38px;border:1px solid #37332a;background:#202020;color:#e9d8ad;border-radius:10px;flex-shrink:0}.composer textarea{flex:1;min-height:38px;max-height:150px;resize:none;border:0;outline:0;background:transparent;color:var(--text);padding:8px 4px}.send{height:40px;padding:0 18px}.hint{text-align:center;color:#706b61;font-size:11px;margin-top:9px}
-.overlay{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:10;padding:18px}.modal{width:min(520px,100%);background:#141414;border:1px solid #514126;border-radius:17px;padding:22px;box-shadow:0 20px 80px #000}.modal h2{margin:0 0 8px;color:#efd38f}.modal p{color:#aaa294;font-size:13px}.modal textarea{width:100%;min-height:130px;background:#090909;border:1px solid #39352c;border-radius:10px;color:white;padding:12px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
-@media(max-width:760px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;transform:translateX(-105%);transition:.2s;box-shadow:20px 0 60px #000}.sidebar.open{transform:translateX(0)}.menu{display:block;background:#171717;border:1px solid var(--line);color:white;border-radius:8px;padding:7px 10px}.top{padding:0 13px}.messages{padding:18px 12px}.welcome h1{font-size:27px}.suggestions{grid-template-columns:1fr}.composer-wrap{padding:10px}.message.user,.message.ai{max-width:95%}.status{font-size:10px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAYA AI Pro — Universal Intelligence & Premium Suite</title>
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141416'/%3E%3Cpolygon points='50,15 86,78 14,78' fill='none' stroke='%23E8C772' stroke-width='7'/%3E%3Cpath d='M50 37 L53.5 47.5 L64 51 L53.5 54.5 L50 65 L46.5 54.5 L36 51 L46.5 47.5 Z' fill='%23FFF0B8'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-main: #F7F7F5;
+      --bg-panel: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --accent: #B48327;
+      --accent-dark: #8D6418;
+      --accent-soft: rgba(180, 131, 39, 0.12);
+      --text-main: #18181B;
+      --text-muted: #5F6368;
+      --border: #E5E2DC;
+      --border-strong: #D6D0C4;
+      --danger: #DC2626;
+      --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 28px rgba(16, 24, 40, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.35); border-radius: 999px; }
+
+    .sidebar {
+      width: 296px;
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      transition: transform 0.25s ease;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #141416;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .new-chat-btn {
+      margin-top: 14px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .new-chat-btn:hover { background: #27272A; }
+
+    .premium-sidebar-btn {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #231D10 0%, #3E2F12 100%);
+      color: #F6D576;
+      border: 1px solid rgba(232, 199, 114, 0.45);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .search-chat {
+      margin-top: 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .history-header {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chat-item {
+      padding: 9px 11px;
+      border-radius: 9px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid transparent;
+    }
+
+    .chat-item span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .chat-item:hover { background: var(--bg-subtle); }
+    .chat-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(180, 131, 39, 0.35);
+      font-weight: 600;
+    }
+
+    .del-chat {
+      opacity: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      padding: 0 4px;
+    }
+
+    .chat-item:hover .del-chat { opacity: 1; }
+    .del-chat:hover { color: var(--danger); }
+
+    .sidebar-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tool-row { display: flex; gap: 7px; }
+
+    .mini-btn {
+      flex: 1;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: var(--bg-subtle); }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-main);
+      min-width: 0;
+    }
+
+    .topbar {
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      flex-wrap: wrap;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mode-select {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .plan-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #F6D576;
+      background: #141416;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(232, 199, 114, 0.4);
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(180, 131, 39, 0.28);
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .welcome {
+      margin: auto;
+      text-align: center;
+      max-width: 780px;
+    }
+
+    .welcome-logo-box {
+      width: 224px;
+      margin: 0 auto 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: #141416;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-logo-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #F6D576;
+    }
+
+    .welcome-sub {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: 0.15s;
+    }
+
+    .quick-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .quick-card strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .quick-card span {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .pro-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+    }
+
+    .msg-row.user { align-self: flex-end; align-items: flex-end; max-width: 74%; }
+    .msg-row.ai { align-self: flex-start; align-items: flex-start; }
+
+    .msg {
+      padding: 16px 20px;
+      border-radius: 16px;
+      line-height: 1.72;
+      font-size: 15px;
+      word-wrap: break-word;
+      width: 100%;
+    }
+
+    .msg.user {
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-weight: 500;
+      white-space: pre-wrap;
+    }
+
+    .msg.ai {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .msg.ai h2.md-h2 {
+      color: var(--accent-dark);
+      font-size: 18px;
+      margin: 16px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .msg.ai h2.md-h2:first-child { margin-top: 0; }
+    .msg.ai h3.md-h3 { font-size: 16px; margin: 12px 0 6px; }
+    .msg.ai ul.md-ul { padding-left: 20px; margin: 6px 0 10px; }
+    .msg.ai ul.md-ul li { margin: 5px 0; }
+
+    .msg.ai table.md-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+
+    .msg.ai table.md-table th,
+    .msg.ai table.md-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .msg.ai table.md-table th { background: var(--bg-subtle); font-weight: 700; }
+
+    .generated-img-box {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      max-width: 480px;
+    }
+
+    .generated-img-box img { display: block; width: 100%; height: auto; }
+
+    .generated-img-bar {
+      padding: 9px 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .dl-img-btn {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .code-wrap {
+      margin: 10px 0;
+      border: 1px solid #27272A;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #141416;
+    }
+
+    .code-head {
+      background: #1E1E22;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #E8C772;
+    }
+
+    .copy-code-btn {
+      background: rgba(232, 199, 114, 0.14);
+      border: 1px solid rgba(232, 199, 114, 0.35);
+      color: #FFF0B8;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .code-wrap pre {
+      padding: 13px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #F4F4F5;
+    }
+
+    .msg code.inline {
+      font-family: Consolas, monospace;
+      background: var(--bg-subtle);
+      color: var(--accent-dark);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .msg-actions { display: flex; gap: 10px; margin-top: 6px; padding: 0 4px; }
+    .act-btn { background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+    .act-btn:hover { color: var(--text-main); font-weight: 600; }
+
+    .attached-preview { max-width: 240px; border-radius: 10px; margin-bottom: 8px; }
+
+    .input-area {
+      padding: 14px 22px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+
+    .attachment-bar {
+      max-width: 860px;
+      margin: 0 auto 8px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .attachment-bar img { height: 38px; border-radius: 6px; }
+
+    .input-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      border-radius: 16px;
+    }
+
+    .icon-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.recording { background: var(--danger); color: #fff; }
+
+    .input-wrapper textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      resize: none;
+      min-height: 36px;
+      max-height: 130px;
+      line-height: 1.4;
+      padding: 7px 6px;
+    }
+
+    .send-btn {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal h3 { margin-bottom: 8px; }
+    .modal p { color: var(--text-muted); font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+    .modal label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 5px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      padding: 10px;
+      border-radius: 9px;
+      outline: none;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .plan-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plan-card.featured { border-color: var(--accent); background: #FFFDF7; }
+    .plan-price { font-size: 15px; font-weight: 800; color: var(--accent-dark); }
+    .plan-desc { font-size: 11.5px; color: var(--text-muted); }
+    .select-plan-btn {
+      background: var(--text-main);
+      color: #fff;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .order-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: inline-block; }
+      .quick-grid, .plans-grid { grid-template-columns: 1fr; }
+      .msg-row { max-width: 94%; }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="mark">✦</div><div><b>RAYA AI</b><small>Your Personal Intelligence</small></div></div>
- <button class="primary" id="newChat">＋ Yangi suhbat</button>
- <input class="search" id="search" placeholder="Suhbatlarni qidirish...">
- <div class="section-label"><span>Suhbatlar tarixi</span><button class="delete" id="clearHistory">Tozalash</button></div>
- <div class="history" id="history"></div>
- <div class="side-bottom"><button class="ghost" id="memoryBtn">🧠 Xotira</button><button class="ghost" id="exportBtn">↓ Eksport</button><button class="ghost" id="voiceBtn">🎙 Ovoz</button><button class="ghost" id="healthBtn">● Server</button></div>
-</aside>
-<main class="main">
- <header class="top"><div class="top-left"><button class="menu" id="menuBtn">☰</button><select class="select" id="persona"><option value="universal">✦ RAYA Global Ekspert</option><option value="student">🎓 Talaba Ustoz</option><option value="coder">💻 Muhandis & Dasturchi</option><option value="business">📊 Biznes Strateg</option><option value="translator">🌐 Tarjimon & Muharrir</option></select></div><div class="status" id="status">● Tekshirilmoqda</div></header>
- <section class="messages" id="messages"><div class="welcome" id="welcome"><div class="hero-logo">✦</div><h1>RAYA AI</h1><p>Murakkab g‘oyalarni anglaydigan, bilim va ijod uchun yaratilgan shaxsiy sun’iy intellekt yordamchingiz.</p><div class="suggestions">
- <button class="suggestion" data-prompt="Menga murakkab mavzuni universitet darajasida, misollar va formulalar bilan tushuntir."><b>🎓 Ta’lim va tadqiqot</b><small>Mavzular, konspekt, imtihon va ilmiy ishlar</small></button>
- <button class="suggestion" data-prompt="Menga zamonaviy web ilova arxitekturasini ishlab chiq va ishlaydigan kod yoz."><b>💻 Dasturlash</b><small>Kod, arxitektura va xatolarni tuzatish</small></button>
- <button class="suggestion" data-prompt="/rasm Futuristik qora va oltin rangli ilmiy laboratoriya, cinematic, ultra detailed"><b>🎨 RAYA Studio</b><small>/rasm buyrug‘i bilan tasvir yaratish</small></button>
- <button class="suggestion" data-prompt="Menga biznes g‘oyam uchun bozor tahlili va amaliy reja tuz."><b>📈 Biznes va strategiya</b><small>Tahlil, rejalashtirish va rivojlanish</small></button>
- </div></div></section>
- <div class="composer-wrap"><div class="attachment" id="attachment"></div><div class="composer">
- <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,.txt,.md,.js,.py,.html,.css,.json,.csv">
- <button class="tool" id="attach" title="Fayl biriktirish">＋</button><button class="tool" id="draw" title="Rasm yaratish">✧</button>
- <textarea id="prompt" rows="1" placeholder="RAYA AI’dan nimani so‘ramoqchisiz?"></textarea><button class="send" id="send">Yuborish ↑</button></div><div class="hint">RAYA AI javoblari xato bo‘lishi mumkin. Muhim ma’lumotlarni tekshiring.</div></div>
-</main>
-</div>
-<div class="overlay" id="memoryModal"><div class="modal"><h2>🧠 RAYA xotirasi</h2><p>RAYA javoblarida hisobga olinishi kerak bo‘lgan ma’lumot va afzalliklaringiz.</p><textarea id="memoryText" placeholder="Masalan: javoblar o‘zbek tilida, batafsil va amaliy bo‘lsin..."></textarea><div class="modal-actions"><button class="ghost" data-close>Bekor qilish</button><button class="primary" id="saveMemory">Saqlash</button></div></div></div>
-<script>
-const $=s=>document.querySelector(s);
-const STORE="raya_pro_chats_v1", MEMORY="raya_pro_memory_v1";
-let chats=JSON.parse(localStorage.getItem(STORE)||"[]"), activeId=null, attachment=null, busy=false;
-const personas={
- universal:"Sen RAYA AI — Your Personal Intelligence. Foydalanuvchiga uning tilida, odatda o‘zbek tilida, aniq, chuqur, halol va amaliy javob ber. Murakkab mavzularni mantiqiy bo‘limlarga ajrat, kerak bo‘lsa misol, formula va kod keltir. Bilmagan narsangni to‘qima.",
- student:"Sen RAYA AI Talaba Ustozsan. Avval tushunchani sodda izohla, keyin universitet darajasida chuqurlashtir. Misollar, formulalar, xulosa va mustahkamlash savollarini ber.",
- coder:"Sen RAYA AI muhandis va dasturchisan. Ishlaydigan, xavfsiz, toza kod yoz. Fayl tuzilmasi, o‘rnatish, ishga tushirish, xatolar va xavfsizlikni tushuntir. Taxminiy kodni sinovdan o‘tgan deb ko‘rsatma.",
- business:"Sen RAYA AI biznes strategisan. Bozor, mijoz, qiymat taklifi, monetizatsiya, xarajat, risk va ijro bosqichlarini tahlil qil. Farazlarni aniq ajrat.",
- translator:"Sen RAYA AI tarjimon va muharrirsan. Ma’no, terminologiya va uslubni saqla; foydalanuvchi so‘ragan formatni buzma."
-};
-function save(){localStorage.setItem(STORE,JSON.stringify(chats));}
-function current(){return chats.find(c=>c.id===activeId);}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function renderText(el,text){el.textContent=text;}
-function addBubble(role,text,image){const box=$("#messages");$("#welcome")?.remove();const div=document.createElement("div");div.className="message "+(role==="user"?"user":"ai");div.textContent=text||"";if(image){const img=document.createElement("img");img.src=image;img.alt="RAYA AI yaratgan tasvir";div.append(img);}box.append(div);box.scrollTop=box.scrollHeight;return div;}
-function renderHistory(){const q=$("#search").value.toLowerCase();$("#history").innerHTML="";chats.filter(c=>c.title.toLowerCase().includes(q)).forEach(c=>{const b=document.createElement("button");b.className="history-item"+(c.id===activeId?" active":"");const span=document.createElement("span");span.textContent=c.title;b.append(span);const del=document.createElement("span");del.className="delete";del.textContent="×";del.onclick=e=>{e.stopPropagation();chats=chats.filter(x=>x.id!==c.id);if(activeId===c.id)startNew();save();renderHistory();};b.append(del);b.onclick=()=>openChat(c.id);$("#history").append(b);});}
-function startNew(){activeId=null;$("#messages").innerHTML=$("#welcomeTemplate")?.innerHTML||"";$("#messages").innerHTML='<div class="welcome" id="welcome"><div class="hero-logo">✦</div><h1>RAYA AI</h1><p>Yangi suhbatni boshlang. Savolingizni yozing yoki fayl biriktiring.</p></div>';renderHistory();$("#sidebar").classList.remove("open");}
-function openChat(id){activeId=id;const c=current();$("#messages").innerHTML="";c.messages.forEach(m=>addBubble(m.role,m.text,m.image));renderHistory();$("#sidebar").classList.remove("open");}
-function makeTitle(s){return s.replace(/\s+/g," ").slice(0,42)||"Yangi suhbat";}
-function setStatus(s){$("#status").textContent=s;}
-function setBusy(v){busy=v;$("#send").disabled=v;$("#send").textContent=v?"Kuting...":"Yuborish ↑";}
-async function postJSON(url,data){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`Server xatosi: ${r.status}`);return d;}
-async function send(){
- if(busy)return;const input=$("#prompt"),text=input.value.trim();if(!text&&!attachment)return;
- const userText=text||(attachment?.type==="image"?"Biriktirilgan rasmni tahlil qilib ber.":`Biriktirilgan faylni tahlil qil: ${attachment.name}`);
- if(!activeId){activeId=Date.now();chats.unshift({id:activeId,title:makeTitle(userText),messages:[]});}
- const c=current();const userMsg={role:"user",text:userText};if(attachment?.type==="text")userMsg.text+="\n\n[Fayl: "+attachment.name+"]\n"+attachment.text;
- c.messages.push(userMsg);addBubble("user",userText,attachment?.preview);input.value="";input.style.height="auto";const fileAttachment=attachment;attachment=null;$("#attachment").style.display="none";renderHistory();save();setBusy(true);setStatus("● Tahlil qilmoqda");
- try{
-  if(text.startsWith("/rasm ")||text.startsWith("/image ")){
-   const prompt=text.replace(/^\/(rasm|image)\s*/i,"").trim();const loading=addBubble("ai","🎨 RAYA Studio tasvir yaratmoqda...");
-   const result=await postJSON("/api/image",{prompt});loading.textContent="RAYA Studio yaratgan tasvir:";const img=document.createElement("img");img.src=result.image;img.alt=prompt;loading.append(img);c.messages.push({role:"model",text:"RAYA Studio yaratgan tasvir",image:result.image});save();setStatus("● Tayyor");return;
-  }
-  const history=c.messages.slice(-18).map((m,i)=>{const parts=[{text:m.text}];if(i===c.messages.slice(-18).length-1&&fileAttachment?.type==="image")parts.push({inlineData:{mimeType:fileAttachment.mimeType,data:fileAttachment.data}});return {role:m.role==="user"?"user":"model",parts};});
-  const memory=localStorage.getItem(MEMORY)||"";const systemPrompt=personas[$("#persona").value]+(memory?"\n\nFoydalanuvchi xotirasi: "+memory:"");
-  const loading=addBubble("ai","RAYA AI javob tayyorlamoqda...");
-  const result=await postJSON("/api/chat",{messages:history,systemPrompt});loading.textContent=result.answer;c.messages.push({role:"model",text:result.answer});save();setStatus("● Tayyor");
- }catch(e){addBubble("ai","Xatolik: "+e.message+"\n\nAPI kalit va server sozlamalarini tekshiring.");setStatus("● Xatolik");}
- finally{setBusy(false);input.focus();}
-}
-$("#send").onclick=send;$("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});$("#prompt").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,150)+"px";});
-$("#newChat").onclick=startNew;$("#search").oninput=renderHistory;$("#clearHistory").onclick=()=>{if(confirm("Barcha suhbatlar tarixini o‘chirasizmi?")){chats=[];activeId=null;save();startNew();}};
-$("#attach").onclick=()=>$("#file").click();$("#file").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){alert("Fayl 8 MB dan kichik bo‘lishi kerak.");return;}if(f.type.startsWith("image/")){const data=await f.arrayBuffer();const bytes=new Uint8Array(data);let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));const b64=btoa(binary);attachment={type:"image",name:f.name,mimeType:f.type,data:b64,preview:`data:${f.type};base64,${b64}`};}else{attachment={type:"text",name:f.name,text:await f.text()};}$("#attachment").textContent="Biriktirildi: "+f.name+"  ×";$("#attachment").style.display="block";$("#attachment").onclick=()=>{attachment=null;$("#attachment").style.display="none";};e.target.value="";};
-$("#draw").onclick=()=>{if(!$("#prompt").value.trim().startsWith("/rasm"))$("#prompt").value="/rasm "+$("#prompt").value;$("#prompt").focus();};
-document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("#prompt").value=b.dataset.prompt;send();});
-$("#memoryBtn").onclick=()=>{$("#memoryText").value=localStorage.getItem(MEMORY)||"";$("#memoryModal").style.display="grid";};$("#saveMemory").onclick=()=>{localStorage.setItem(MEMORY,$("#memoryText").value.trim());$("#memoryModal").style.display="none";};document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#memoryModal").style.display="none");
-$("#exportBtn").onclick=()=>{const c=current();if(!c)return alert("Eksport qilish uchun suhbatni oching.");const blob=new Blob([c.messages.map(m=>(m.role==="user"?"SIZ":"RAYA AI")+":\n"+m.text).join("\n\n")],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="raya-suhbat.txt";a.click();URL.revokeObjectURL(a.href);};
-$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");
-$("#healthBtn").onclick=checkHealth;
-async function checkHealth(){try{const r=await fetch("/api/health");const d=await r.json();setStatus(d.configured?"● Server faol":"● API kalit yo‘q");}catch{setStatus("● Serverga ulanmagan");}}
-$("#voiceBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Bu brauzer ovozli kiritishni qo‘llab-quvvatlamaydi.");const rec=new SR();rec.lang="uz-UZ";rec.onresult=e=>{$("#prompt").value+=e.results[0][0].transcript;};rec.start();setStatus("● Tinglamoqda");rec.onend=()=>setStatus("● Tayyor");};
-renderHistory();checkHealth();
-</script>
-</body></html>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon-wrap">
+        <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,12 88,78 12,78" fill="none" stroke="#E8C772" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M50 38 L53.5 49.5 L65 53 L53.5 56.5 L50 68 L46.5 56.5 L35 53 L46.5 49.5 Z" fill="#FFF0B8"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        <h1>RAYA AI</h1>
+        <span>Kelajakni anglaydigan aql</span>
+      </div>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">+ Yangi suhbat</button>
+    <button class="premium-sidebar-btn" id="openPremiumSidebarBtn">💎 Premium & Xizmatlar</button>
+    <input type="text" class="search-chat" id="searchChat" placeholder="Suhbatlarni qidirish..." />
+
+    <div class="history-header">
+      <span class="history-label">Suhbatlar tarixi</span>
+      <button class="clear-btn" id="clearChatsBtn">Tozalash</button>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+
+    <div class="sidebar-footer">
+      <div class="tool-row">
+        <button class="mini-btn" id="openMemoryBtn">🧠 Xotira</button>
+        <button class="mini-btn" id="exportChatBtn">📥 Yuklab olish</button>
+      </div>
+      <div class="tool-row">
+        <button class="mini-btn" id="openSettingsBtn">⚙ Backend & Kalit</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggleBtn">☰</button>
+        <select class="mode-select" id="personaSelect">
+          <option value="universal">✦ RAYA Global Ekspert</option>
+          <option value="student">🎓 Talaba Ustoz (Barcha fanlar)</option>
+          <option value="coder">💻 Muhandislik & Dasturlash</option>
+          <option value="business">📊 Biznes, Iqtisod & Strategiya</option>
+          <option value="translator">🌐 Akademik Tarjima & Tahrir</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <span class="plan-pill" id="planBadge">💎 FREE · 15 kredit</span>
+        <span class="status-badge" id="statusBadge">● Tayyor</span>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcomeScreen">
+        <div class="welcome-logo-box">
+          <svg width="92" height="84" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,10 88,76 12,76" fill="none" stroke="#E8C772" stroke-width="6.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="52" rx="44" ry="12" transform="rotate(-22 50 52)" fill="none" stroke="#C9A34A" stroke-width="2.4"/>
+            <path d="M50 38 L53.5 48.5 L64 52 L53.5 55.5 L50 66 L46.5 55.5 L36 52 L46.5 48.5 Z" fill="#FFF0B8"/>
+          </svg>
+          <div class="welcome-logo-title">RAYA AI</div>
+        </div>
+        <p class="welcome-sub">O‘qish, loyihalar, kod/arxitektura, biznes-tahlil, taqdimot/mustaqil ish va rasm chizish (<b>/rasm</b>) uchun professional sun’iy intellekt platformasi.</p>
+        <div class="quick-grid">
+          <div class="quick-card" data-prompt="Mavzu: Diskret tuzilmalar va graflar nazariyasi. Kirish, asosiy tushunchalar, algoritmlar, 5 ta amaliy masala, jadval va xulosa bilan to‘liq mustaqil ish tayyorlab ber.">
+            <strong>🎓 Mustaqil Ish & Taqdimot Paketi</strong>
+            <span>Tuzilma, jadval, misollar va slayd matnlari</span>
+            <span class="pro-tag">PRO XIZMAT · 29 000 so‘m</span>
+          </div>
+          <div class="quick-card" data-prompt="Zamonaviy veb-platforma va foydalanuvchi kabineti uchun to‘liq arxitektura, SQL baza sxemasi va ishlaydigan HTML/CSS/JS kodini yozib ber.">
+            <strong>💻 Veb-Ilova, SQL & Kod Generatori</strong>
+            <span>Arxitektura, baza sxemasi va tayyor kod</span>
+            <span class="pro-tag">PRO XIZMAT · 39 000 so‘m</span>
+          </div>
+          <div class="quick-card" data-prompt="/rasm quyosh nurida yoritilgan zamonaviy ilmiy kutubxona va arxitektura, yuqori sifat">
+            <strong>🎨 RAYA Studio (/rasm HD Tasvir)</strong>
+            <span>Yuqori sifatli rasm yaratish va yuklab olish</span>
+            <span class="pro-tag">STUDIO · 15 000 so‘m / 10 rasm</span>
+          </div>
+          <div class="quick-card" id="openPremiumCard">
+            <strong>💎 Premium Obuna & Buyurtma</strong>
+            <span>Cheksiz so‘rov, VIP xizmatlar va promo-kod</span>
+            <span class="pro-tag">TARIFLARNI KO‘RISH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="attachment-bar" id="attachmentBar">
+        <img id="previewImg" style="display:none;" />
+        <span id="attachmentName" style="flex:1;"></span>
+        <button class="act-btn" id="clearAttachBtn">✕ O‘chirish</button>
+      </div>
+
+      <div class="input-wrapper">
+        <input type="file" id="fileInput" accept="image/*,.txt,.md,.js,.py,.html,.css,.json,.csv" style="display:none;" />
+        <button class="icon-btn" id="attachBtn" title="Rasm yoki fayl yuklash">📎</button>
+        <button class="icon-btn" id="drawBtn" title="Rasm chizish (/rasm)">🎨</button>
+        <button class="icon-btn" id="micBtn" title="Ovozli kiritish">🎙️</button>
+        <textarea id="userInput" rows="1" placeholder="Savol, loyiha yoki /rasm buyrug‘ini yozing..."></textarea>
+        <button class="send-btn" id="sendBtn">Yuborish</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Premium Modali -->
+  <div class="modal-backdrop" id="premiumModal">
+    <div class="modal">
+      <h3>💎 RAYA AI Pro — Tariflar va Pulli Xizmatlar</h3>
+      <p>Obuna yoki alohida xizmat tanlang. Promo-kod orqali darhol faollashtirish ham mumkin.</p>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div>
+            <h4>Starter</h4>
+            <div class="plan-price">Bepul</div>
+            <p class="plan-desc">15 ta tezkor kredit va eksport.</p>
+          </div>
+          <button class="select-plan-btn" data-plan="FREE" data-credits="15" data-price="0 so‘m">Faollashtirish</button>
+        </div>
+        <div class="plan-card featured">
+          <div>
+            <h4>Pro Student</h4>
+            <div class="plan-price">49 000 so‘m/oy</div>
+            <p class="plan-desc">250 kredit, mustaqil ish, kod va /rasm studio.</p>
+          </div>
+          <button class="select-plan-btn" data-plan="PRO" data-credits="250" data-price="49 000 so‘m">Tanlash / Buyurtma</button>
+        </div>
+        <div class="plan-card">
+          <div>
+            <h4>VIP Agency</h4>
+            <div class="plan-price">149 000 so‘m/oy</div>
+            <p class="plan-desc">9999 kredit va ustuvor tijorat tahlil.</p>
+          </div>
+          <button class="select-plan-btn" data-plan="VIP" data-credits="9999" data-price="149 000 so‘m">Tanlash / Buyurtma</button>
+        </div>
+      </div>
+
+      <label for="buyerContactInput">Mijoz ismi yoki Telegram (@username / telefon)</label>
+      <input type="text" id="buyerContactInput" placeholder="@username yoki +998 90 ..." />
+
+      <label for="promoCodeInput">Aktivatsiya kodi (RAYA-PRO yoki RAYA-VIP)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="promoCodeInput" placeholder="Kod kiriting..." style="margin-bottom:0;" />
+        <button class="send-btn" id="applyPromoBtn" type="button">Qo‘llash</button>
+      </div>
+
+      <div class="order-box" id="orderSummaryBox"></div>
+
+      <div style="display:flex; gap:8px; justify-content:space-between; margin-top:12px;">
+        <button class="mini-btn" id="copyOrderBtn" type="button">📋 Buyurtmani nusxalash</button>
+        <button class="mini-btn" id="closePremiumBtn" type="button">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xotira Modali -->
+  <div class="modal-backdrop" id="memoryModal">
+    <div class="modal">
+      <h3>🧠 RAYA Doimiy Xotira</h3>
+      <textarea id="memoryText" rows="4" placeholder="Yo‘nalishingiz va afzal javob uslubini yozing..."></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="mini-btn" id="cancelMemoryBtn">Bekor qilish</button>
+        <button class="send-btn" id="saveMemoryBtn">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend va Kalit Sozlamalari -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>⚙ Cloudflare Worker & Gemini API</h3>
+      <p>GitHub Pages’da kalitni yashirish uchun Cloudflare Worker URL manzilini kiriting yoki shaxsiy <b>AIza...</b> Gemini kalitini saqlang.</p>
+      <label for="workerUrlInput">Cloudflare Worker URL (https://...workers.dev)</label>
+      <input type="text" id="workerUrlInput" placeholder="https://raya-ai-api.username.workers.dev" />
+      <label for="geminiKeyInput">Shaxsiy Gemini API Kalit (AIza... — ixtiyoriy)</label>
+      <input type="password" id="geminiKeyInput" placeholder="AIza..." />
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button class="mini-btn" id="cancelSettingsBtn">Bekor qilish</button>
+        <button class="send-btn" id="saveSettingsBtn">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cloudflare Worker yaratganingizdan keyin uning manzilini shu yerga yozib GitHub'ga yuklang:
+    const DEFAULT_WORKER_URL = "";
+
+    const PERSONAS = {
+      universal: "Sen RAYA AI Pro san. O'zbek tilida ravon, chuqur, aniq va professional javob ber. Oddiy salomga qisqa va tabiiy javob ber, murakkab savollarga esa to'liq tuzilma, jadval va amaliy misollar bilan javob ber.",
+      student: "Sen RAYA AI Talaba Ustoz rejimidasan. Mavzuni avval sodda asosidan tushuntir, keyin chuqur tafsilotlarga o't, misol keltir va o'rganish rejasini ber.",
+      coder: "Sen RAYA AI Dasturlash va Muhandislik ekspertisan. Arxitektura, SQL, algoritm va toza ishlaydigan kodni aniq yorit.",
+      business: "Sen RAYA AI Biznes va Strategiya tahlilchisan. Bozor, monetizatsiya, moliyaviy mantiq va amaliy rejani tuz.",
+      translator: "Sen RAYA AI Akademik Tarjimon va Tahrirchisan. Ma'no va terminologiyani saqlagan holda mukammal tarjima va tahrir qil."
+    };
+
+    let chats = JSON.parse(localStorage.getItem("raya_chats_live_v1") || "[]");
+    let currentChatId = null;
+    let pendingAttachment = null;
+
+    function getWorkerUrl() {
+      return (localStorage.getItem("raya_worker_url") || DEFAULT_WORKER_URL).trim();
+    }
+
+    function getCustomKey() {
+      const k = (localStorage.getItem("raya_custom_key") || "").trim();
+      return k.startsWith("AIza") ? k : "";
+    }
+
+    function getPlanState() {
+      const saved = JSON.parse(localStorage.getItem("raya_plan_state_v1") || "null");
+      if (saved && typeof saved.credits === "number") return saved;
+      const initial = { plan: "FREE", credits: 15 };
+      localStorage.setItem("raya_plan_state_v1", JSON.stringify(initial));
+      return initial;
+    }
+
+    function savePlanState(state) {
+      localStorage.setItem("raya_plan_state_v1", JSON.stringify(state));
+      document.getElementById("planBadge").textContent = "💎 " + state.plan + " · " + state.credits + " kredit";
+    }
+
+    function openPremiumModal(planName = "PRO", price = "49 000 so‘m", credits = 250) {
+      document.getElementById("premiumModal").style.display = "flex";
+      const contact = document.getElementById("buyerContactInput").value.trim() || "Ko‘rsatilmagan";
+      const box = document.getElementById("orderSummaryBox");
+      box.style.display = "block";
+      box.textContent =
+        "RAYA AI PRO — BUYURTMA\nTarif: " + planName +
+        "\nNarxi: " + price +
+        "\nKreditlar: " + credits +
+        "\nMijoz: " + contact;
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+      if (code === "RAYA-PRO") {
+        savePlanState({ plan: "PRO", credits: 250 });
+        alert("RAYA-PRO faollashtirildi (250 kredit)!");
+        document.getElementById("premiumModal").style.display = "none";
+      } else if (code === "RAYA-VIP") {
+        savePlanState({ plan: "VIP", credits: 9999 });
+        alert("RAYA-VIP faollashtirildi (9999 kredit)!");
+        document.getElementById("premiumModal").style.display = "none";
+      } else {
+        alert("Kod noto‘g‘ri. Sinov uchun: RAYA-PRO yoki RAYA-VIP");
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(Math.max(el.scrollHeight, 36), 130) + "px";
+    }
+
+    function isImageRequest(text) {
+      const lower = text.toLowerCase().trim();
+      return lower.startsWith("/rasm") || lower.startsWith("/image") || /(rasm|surat|tasvir|logo).*(chiz|yarat|yasab)/i.test(lower);
+    }
+
+    function cleanImagePrompt(text) {
+      return text.replace(/^\/(rasm|image)\s*/i, "").trim() || text;
+    }
+
+    function generateFallbackImageUrl(promptText) {
+      const seed = Math.floor(Math.random() * 999999);
+      return "https://image.pollinations.ai/prompt/" + encodeURIComponent(promptText + ", high quality, detailed") + "?width=1024&height=1024&seed=" + seed + "&nologo=true";
+    }
+
+    async function callRealAiBackend(systemPrompt, recentMessages, attachmentCopy) {
+      const workerUrl = getWorkerUrl();
+      const apiKey = getCustomKey();
+
+      // 1. Cloudflare Worker (GitHub Pages uchun eng xavfsiz haqiqiy AI yo'li)
+      if (workerUrl) {
+        const res = await fetch(workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemPrompt,
+            messages: recentMessages.map(m => ({ role: m.role, text: m.text }))
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.reply) return { text: data.reply, source: "RAYA Cloud AI" };
+        }
+      }
+
+      // 2. Shaxsiy Gemini API Key (AIza...)
+      if (apiKey) {
+        const contents = recentMessages.map((m, idx) => {
+          const parts = [{ text: m.text }];
+          if (idx === recentMessages.length - 1 && attachmentCopy?.type === "image") {
+            parts.push({ inlineData: { mimeType: attachmentCopy.mimeType, data: attachmentCopy.data } });
+          }
+          return { role: m.role === "user" ? "user" : "model", parts };
+        });
+
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) return { text: reply, source: "Gemini 2.5 Flash" };
+        }
+      }
+
+      // 3. Ochiq AI endpoint (HTTPS domenda ishlaydi)
+      const resOpen = await fetch("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "openai",
+          messages: [
+            { role: "system", content: systemPrompt },
+            ...recentMessages.slice(-8).map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }))
+          ]
+        })
+      });
+
+      if (resOpen.ok) {
+        const data = await resOpen.json();
+        const reply = data?.choices?.[0]?.message?.content?.trim();
+        if (reply) return { text: reply, source: "RAYA Live AI" };
+      }
+
+      throw new Error("AI serverga ulanib bo‘lmadi");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatInline(str) {
+      let s = escapeHtml(str);
+      s = s.replace(/`([^`]+)`/g, "<code class=\"inline\">$1</code>");
+      s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*(.*?)\*/g, "<em>$1</em>");
+      return s;
+    }
+
+    function formatMarkdown(text) {
+      const codeBlocks = [];
+      let working = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push(
+          "<div class=\"code-wrap\"><div class=\"code-head\"><span>" + escapeHtml(lang || "KOD") + "</span><button class=\"copy-code-btn\">Nusxalash</button></div><pre><code>" + escapeHtml(code.trimEnd()) + "</code></pre></div>"
+        );
+        return "\n@@CODE_" + idx + "@@\n";
+      });
+
+      const lines = working.split("\n");
+      let html = "", inList = false, tableRows = [];
+
+      const flushList = () => { if (inList) { html += "</ul>"; inList = false; } };
+      const flushTable = () => {
+        if (!tableRows.length) return;
+        html += "<table class=\"md-table\"><thead><tr>";
+        tableRows[0].split("|").map(c => c.trim()).filter(Boolean).forEach(h => { html += "<th>" + formatInline(h) + "</th>"; });
+        html += "</tr></thead><tbody>";
+        for (let i = 1; i < tableRows.length; i++) {
+          if (/^\|?[\s:-]+\|[\s|:-]*$/.test(tableRows[i])) continue;
+          const cells = tableRows[i].split("|").map(c => c.trim()).filter((_, idx, arr) => {
+            const raw = tableRows[i].trim();
+            return !(raw.startsWith("|") && idx === 0) && !(raw.endsWith("|") && idx === arr.length - 1);
+          });
+          html += "<tr>" + cells.map(c => "<td>" + formatInline(c) + "</td>").join("") + "</tr>";
+        }
+        html += "</tbody></table>";
+        tableRows = [];
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trimEnd();
+        if (/^@@CODE_\d+@@$/.test(line.trim())) { flushList(); flushTable(); html += line.trim(); continue; }
+        if (/^\|.*\|$/.test(line.trim())) { flushList(); tableRows.push(line.trim()); continue; } else { flushTable(); }
+        if (/^###\s+/.test(line)) { flushList(); html += "<h3 class=\"md-h3\">" + formatInline(line.replace(/^###\s+/, "")) + "</h3>"; continue; }
+        if (/^##?\s+/.test(line)) { flushList(); html += "<h2 class=\"md-h2\">" + formatInline(line.replace(/^##?\s+/, "")) + "</h2>"; continue; }
+        if (/^(\*|-|\d+\.)\s+/.test(line.trim())) {
+          if (!inList) { html += "<ul class=\"md-ul\">"; inList = true; }
+          html += "<li>" + formatInline(line.trim().replace(/^(\*|-|\d+\.)\s+/, "")) + "</li>";
+          continue;
+        } else { flushList(); }
+        html += line.trim() ? ("<div>" + formatInline(line) + "</div>") : "<br>";
+      }
+
+      flushList();
+      flushTable();
+      codeBlocks.forEach((b, idx) => { html = html.replace("@@CODE_" + idx + "@@", b); });
+      return html;
+    }
+
+    function appendMessage(role, text, imagePreview = null, generatedImage = null) {
+      const welcome = document.getElementById("welcomeScreen");
+      if (welcome) welcome.remove();
+      const box = document.getElementById("messages");
+      const row = document.createElement("div");
+      row.className = "msg-row " + role;
+      const bubble = document.createElement("div");
+      bubble.className = "msg " + role;
+
+      if (imagePreview) {
+        const img = document.createElement("img");
+        img.src = imagePreview;
+        img.className = "attached-preview";
+        bubble.appendChild(img);
+      }
+
+      const contentDiv = document.createElement("div");
+      if (role === "ai") {
+        if (generatedImage) {
+          contentDiv.innerHTML = "<div>" + formatMarkdown(text) + "</div><div class=\"generated-img-box\"><img src=\"" + generatedImage + "\" /><div class=\"generated-img-bar\"><span>RAYA Studio</span><a class=\"dl-img-btn\" href=\"" + generatedImage + "\" target=\"_blank\" download=\"RAYA-rasm.png\">⬇ Yuklab olish</a></div></div>";
+        } else {
+          contentDiv.innerHTML = formatMarkdown(text);
+        }
+      } else {
+        contentDiv.textContent = text;
+      }
+
+      bubble.appendChild(contentDiv);
+      row.appendChild(bubble);
+
+      if (role === "ai") {
+        const actions = document.createElement("div");
+        actions.className = "msg-actions";
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "act-btn";
+        copyBtn.textContent = "📋 Nusxalash";
+        copyBtn.onclick = () => navigator.clipboard.writeText(bubble.innerText);
+        actions.appendChild(copyBtn);
+        row.appendChild(actions);
+      }
+
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+      return contentDiv;
+    }
+
+    function renderChatList() {
+      const list = document.getElementById("chatList");
+      const query = document.getElementById("searchChat").value.toLowerCase();
+      list.innerHTML = "";
+      chats.filter(c => c.title.toLowerCase().includes(query)).forEach(chat => {
+        const div = document.createElement("div");
+        div.className = "chat-item" + (chat.id === currentChatId ? " active" : "");
+        const span = document.createElement("span");
+        span.textContent = chat.title;
+        span.onclick = () => {
+          currentChatId = chat.id;
+          const box = document.getElementById("messages");
+          box.innerHTML = "";
+          chat.messages.forEach(m => appendMessage(m.role, m.text, m.imagePreview, m.generatedImage));
+          renderChatList();
+        };
+        const del = document.createElement("b");
+        del.className = "del-chat";
+        del.textContent = "×";
+        del.onclick = (e) => {
+          e.stopPropagation();
+          chats = chats.filter(c => c.id !== chat.id);
+          localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+          if (currentChatId === chat.id) location.reload();
+          else renderChatList();
+        };
+        div.appendChild(span);
+        div.appendChild(del);
+        list.appendChild(div);
+      });
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const badge = document.getElementById("statusBadge");
+      const rawText = input.value.trim();
+      if (!rawText && !pendingAttachment) return;
+
+      const planState = getPlanState();
+      if (planState.credits <= 0) {
+        openPremiumModal("PRO", "49 000 so‘m", 250);
+        return;
+      }
+
+      const userPrompt = rawText || "Ushbu faylni tahlil qilib ber.";
+      if (!currentChatId) {
+        currentChatId = Date.now();
+        chats.unshift({ id: currentChatId, title: userPrompt.slice(0, 32), messages: [] });
+      }
+
+      const chat = chats.find(c => c.id === currentChatId);
+      const attachmentCopy = pendingAttachment ? { ...pendingAttachment } : null;
+      let storedText = userPrompt + (attachmentCopy?.type === "text" ? ("\n\n[Fayl: " + attachmentCopy.name + "]\n" + attachmentCopy.data) : "");
+
+      chat.messages.push({ role: "user", text: storedText, imagePreview: attachmentCopy?.preview || null });
+      appendMessage("user", userPrompt, attachmentCopy?.preview || null);
+
+      input.value = "";
+      autoResize(input);
+      pendingAttachment = null;
+      document.getElementById("attachmentBar").style.display = "none";
+      sendBtn.disabled = true;
+      renderChatList();
+
+      if (planState.plan !== "VIP") {
+        savePlanState({ plan: planState.plan, credits: Math.max(0, planState.credits - 1) });
+      }
+
+      if (!attachmentCopy && isImageRequest(userPrompt)) {
+        const loadingDiv = appendMessage("ai", "🎨 RAYA Studio rasm chizmoqda...");
+        const cleaned = cleanImagePrompt(userPrompt);
+        const imgSrc = generateFallbackImageUrl(cleaned);
+        const caption = "**RAYA Studio** chizgan rasm: *\"" + cleaned + "\"*";
+        loadingDiv.innerHTML = "<div>" + formatMarkdown(caption) + "</div><div class=\"generated-img-box\"><img src=\"" + imgSrc + "\" /><div class=\"generated-img-bar\"><span>RAYA Studio</span><a class=\"dl-img-btn\" href=\"" + imgSrc + "\" target=\"_blank\" download=\"RAYA-rasm.png\">⬇ Yuklab olish</a></div></div>";
+        chat.messages.push({ role: "ai", text: caption, generatedImage: imgSrc });
+        localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+        sendBtn.disabled = false;
+        return;
+      }
+
+      const loadingDiv = appendMessage("ai", "⚡ RAYA AI javob yozmoqda...");
+      const mode = document.getElementById("personaSelect").value;
+      const memory = localStorage.getItem("raya_memory");
+      const systemPrompt = PERSONAS[mode] + (memory ? "\n\nFoydalanuvchi xotirasi: " + memory : "");
+
+      try {
+        badge.textContent = "⚡ Ulanmoqda...";
+        const res = await callRealAiBackend(systemPrompt, chat.messages.slice(-14), attachmentCopy);
+        loadingDiv.innerHTML = formatMarkdown(res.text);
+        badge.textContent = "● " + res.source;
+        chat.messages.push({ role: "ai", text: res.text });
+        localStorage.setItem("raya_chats_live_v1", JSON.stringify(chats));
+      } catch (err) {
+        badge.textContent = "● Ulanish xatosi";
+        loadingDiv.innerHTML = formatMarkdown("Haqiqiy AI ulanishi uchun **⚙ Backend & Kalit** tugmasiga Cloudflare Worker URL (`https://...workers.dev`) yoki Gemini API kalitingizni (`AIza...`) kiriting.");
+      }
+
+      sendBtn.disabled = false;
+      input.focus();
+    }
+
+    document.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".copy-code-btn");
+      if (copyBtn) {
+        navigator.clipboard.writeText(copyBtn.closest(".code-wrap").querySelector("pre").innerText);
+        copyBtn.textContent = "Nusxalandi ✓";
+        setTimeout(() => { copyBtn.textContent = "Nusxalash"; }, 1500);
+        return;
+      }
+      const planBtn = e.target.closest(".select-plan-btn");
+      if (planBtn) {
+        const p = planBtn.dataset.plan;
+        if (p === "FREE") {
+          savePlanState({ plan: "FREE", credits: 15 });
+          document.getElementById("premiumModal").style.display = "none";
+        } else {
+          openPremiumModal(p, planBtn.dataset.price, Number(planBtn.dataset.credits));
+        }
+      }
+    });
+
+    document.getElementById("openPremiumSidebarBtn").onclick = () => openPremiumModal();
+    document.getElementById("planBadge").onclick = () => openPremiumModal();
+    document.getElementById("openPremiumCard").onclick = () => openPremiumModal();
+    document.getElementById("closePremiumBtn").onclick = () => { document.getElementById("premiumModal").style.display = "none"; };
+    document.getElementById("applyPromoBtn").onclick = applyPromoCode;
+    document.getElementById("copyOrderBtn").onclick = () => {
+      navigator.clipboard.writeText(document.getElementById("orderSummaryBox").textContent || "");
+      alert("Buyurtma nusxalandi.");
+    };
+
+    document.getElementById("newChatBtn").onclick = () => location.reload();
+    document.getElementById("searchChat").oninput = renderChatList;
+    document.getElementById("clearChatsBtn").onclick = () => { localStorage.removeItem("raya_chats_live_v1"); location.reload(); };
+    document.getElementById("openMemoryBtn").onclick = () => {
+      document.getElementById("memoryText").value = localStorage.getItem("raya_memory") || "";
+      document.getElementById("memoryModal").style.display = "flex";
+    };
+    document.getElementById("cancelMemoryBtn").onclick = () => { document.getElementById("memoryModal").style.display = "none"; };
+    document.getElementById("saveMemoryBtn").onclick = () => {
+      localStorage.setItem("raya_memory", document.getElementById("memoryText").value.trim());
+      document.getElementById("memoryModal").style.display = "none";
+    };
+
+    document.getElementById("exportChatBtn").onclick = () => {
+      const chat = chats.find(c => c.id === currentChatId);
+      if (!chat) return;
+      const content = chat.messages.map(m => (m.role === "user" ? "Siz: " : "RAYA AI:\n") + m.text).join("\n\n---\n\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: "text/markdown" }));
+      a.download = "RAYA-AI-" + chat.id + ".md";
+      a.click();
+    };
+
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("workerUrlInput").value = getWorkerUrl();
+      document.getElementById("geminiKeyInput").value = getCustomKey();
+      document.getElementById("settingsModal").style.display = "flex";
+    };
+    document.getElementById("cancelSettingsBtn").onclick = () => { document.getElementById("settingsModal").style.display = "none"; };
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      localStorage.setItem("raya_worker_url", document.getElementById("workerUrlInput").value.trim());
+      localStorage.setItem("raya_custom_key", document.getElementById("geminiKeyInput").value.trim());
+      document.getElementById("settingsModal").style.display = "none";
+    };
+
+    document.getElementById("menuToggleBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+    document.querySelectorAll(".quick-card[data-prompt]").forEach(c => {
+      c.onclick = () => {
+        document.getElementById("userInput").value = c.dataset.prompt;
+        sendMessage();
+      };
+    });
+
+    document.getElementById("attachBtn").onclick = () => document.getElementById("fileInput").click();
+    document.getElementById("clearAttachBtn").onclick = () => {
+      pendingAttachment = null;
+      document.getElementById("attachmentBar").style.display = "none";
+    };
+    document.getElementById("fileInput").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const bar = document.getElementById("attachmentBar");
+      const img = document.getElementById("previewImg");
+      const nameSpan = document.getElementById("attachmentName");
+      const reader = new FileReader();
+      if (file.type.startsWith("image/")) {
+        reader.onload = () => {
+          pendingAttachment = { type: "image", mimeType: file.type, data: reader.result.split(",")[1], preview: reader.result, name: file.name };
+          img.src = reader.result;
+          img.style.display = "block";
+          nameSpan.textContent = file.name;
+          bar.style.display = "flex";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        reader.onload = () => {
+          pendingAttachment = { type: "text", data: reader.result.slice(0, 30000), name: file.name };
+          img.style.display = "none";
+          nameSpan.textContent = "📄 " + file.name;
+          bar.style.display = "flex";
+        };
+        reader.readAsText(file);
+      }
+    };
+
+    document.getElementById("drawBtn").onclick = () => {
+      const inp = document.getElementById("userInput");
+      if (!inp.value.trim().startsWith("/rasm")) inp.value = "/rasm " + inp.value.trim();
+      inp.focus();
+    };
+
+    document.getElementById("userInput").onkeydown = (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    };
+    document.getElementById("userInput").oninput = function () { autoResize(this); };
+    document.getElementById("sendBtn").onclick = sendMessage;
+
+    savePlanState(getPlanState());
+    renderChatList();
+  </script>
+</body>
+</html>
