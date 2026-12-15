@@ -750,7 +750,7 @@
             <span>Arxitektura, baza sxemasi va tayyor kod</span>
             <span class="pro-tag">PRO XIZMAT · 39 000 so‘m</span>
           </div>
-          <div class="quick-card" data-prompt="/rasm quyosh nurida yoritilgan zamonaviy ilmiy kutubxona va arxitektura, yuqori sifat">
+          <div class="quick-card" data-prompt="/rasm quyosh nurida yoritilgan zamoniy ilmiy kutubxona va arxitektura, yuqori sifat">
             <strong>🎨 RAYA Studio (/rasm HD Tasvir)</strong>
             <span>Yuqori sifatli rasm yaratish va yuklab olish</span>
             <span class="pro-tag">STUDIO · 15 000 so‘m / 10 rasm</span>
@@ -848,9 +848,9 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <h3>⚙ Cloudflare Worker & API Sozlamalar</h3>
-      <p>Cloudflare Worker havolasini (<b>https://...workers.dev</b>) kiriting. Groq API kaliti (`GROQ_API_KEY`) Worker ichidagi <b>Variables and Secrets</b> bo‘limida xavfsiz saqlanadi.</p>
+      <p>Cloudflare Worker havolasi (<b>https://blue-sound-305c.abu324854.workers.dev</b>) avtomatik ulangan. Groq API kaliti (<b>GROQ_API_KEY</b>) Worker ichidagi <b>Runtime variables and secrets</b> bo‘limida saqlanadi.</p>
       <label for="workerUrlInput">Cloudflare Worker URL (https://...workers.dev)</label>
-      <input type="text" id="workerUrlInput" placeholder="https://raya-ai-api.username.workers.dev" />
+      <input type="text" id="workerUrlInput" placeholder="https://blue-sound-305c.abu324854.workers.dev" />
       <label for="geminiKeyInput">Ixtiyoriy Gemini API Kalit (AIza...)</label>
       <input type="password" id="geminiKeyInput" placeholder="AIza... (ixtiyoriy)" />
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
@@ -861,8 +861,8 @@
   </div>
 
   <script>
-    // Cloudflare Worker havolangizni shu yerga qo'ying:
-    const DEFAULT_WORKER_URL = "";
+    // Cloudflare Worker havolasi doimiy biriktirilgan:
+    const DEFAULT_WORKER_URL = "https://blue-sound-305c.abu324854.workers.dev";
 
     const PERSONAS = {
       universal: "Sen RAYA AI Pro san. O'zbek tilida ravon, chuqur, aniq va professional javob ber. Oddiy salomga qisqa va tabiiy javob ber, murakkab savollarga esa to'liq tuzilma, jadval va amaliy misollar bilan javob ber.",
@@ -1196,7 +1196,7 @@
         localStorage.setItem("raya_chats_groq_v1", JSON.stringify(chats));
       } catch (err) {
         badge.textContent = "● Sozlash kerak";
-        loadingDiv.innerHTML = formatMarkdown("Backend ulanmadi (" + err.message + "). **⚙ Backend & Kalit** tugmasini bosib Cloudflare Worker havolasini (`https://...workers.dev`) kiriting va Worker’da `GROQ_API_KEY` saqlanganini tekshiring.");
+        loadingDiv.innerHTML = formatMarkdown("Backend ulanmadi (" + err.message + "). **⚙ Backend & Kalit** tugmasini bosib Cloudflare Worker havolasini (`https://blue-sound-305c.abu324854.workers.dev`) tekshiring va Worker’da `GROQ_API_KEY` saqlanganiga ishonch hosil qiling.");
       }
 
       sendBtn.disabled = false;
